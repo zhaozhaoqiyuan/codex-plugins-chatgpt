@@ -184,7 +184,13 @@ try {
    if(Test-Path -LiteralPath $legacyBackup){
     foreach($relative in @('config','.env','settings.local.json','config.local.json','.mcp.local.json')){
      $backup=Join-Path $legacyBackup $relative
-     if(Test-Path -LiteralPath $backup){Copy-Item -LiteralPath $backup -Destination (Join-Path $result.installedPath $relative) -Recurse -Force}
+     if(Test-Path -LiteralPath $backup){
+      $destination=Join-Path $result.installedPath $relative
+      if((Get-Item -LiteralPath $backup).PSIsContainer){
+       [IO.Directory]::CreateDirectory($destination)|Out-Null
+       foreach($item in Get-ChildItem -LiteralPath $backup -Force){Copy-Item -LiteralPath $item.FullName -Destination $destination -Recurse -Force}
+      }else{Copy-Item -LiteralPath $backup -Destination $destination -Force}
+     }
     }
    }
    $newState[$name]=@{version=$result.version;installedPath=$result.installedPath;codeHash=$hash;updatedAt=(Get-Date -Format o)}

@@ -141,8 +141,12 @@ finally:
 
 old_path = Path(state['plugins']['office-suite']['installedPath'])
 (old_path / '.env').write_text('CUSTOMER_SETTING=keep-me\n', encoding='utf-8')
+(old_path / 'config').mkdir()
+(old_path / 'config/user.json').write_text('{"customer":"keep"}', encoding='utf-8')
 source = fixture / next(p['source']['path'] for p in catalog['plugins'] if p['name'] == 'office-suite')
 manifest_file = source / '.codex-plugin/plugin.json'
+(source / 'config').mkdir()
+(source / 'config/default.json').write_text('{"default":true}', encoding='utf-8')
 manifest = json.loads(manifest_file.read_text(encoding='utf-8-sig'))
 new_version = str(int(manifest['version'].split('.')[0]) + 1) + '.0.0'
 manifest['version'] = new_version
@@ -152,7 +156,10 @@ state = json.loads((client / 'state.json').read_text(encoding='utf-8-sig'))
 assert state['plugins']['office-suite']['version'] == new_version
 new_path = Path(state['plugins']['office-suite']['installedPath'])
 assert (new_path / '.env').read_text(encoding='utf-8-sig') == 'CUSTOMER_SETTING=keep-me\n'
-record('UPDATE AND CONFIG', 'Higher version installed; customer .env retained')
+assert json.loads((new_path / 'config/user.json').read_text(encoding='utf-8'))['customer'] == 'keep'
+assert (new_path / 'config/default.json').exists()
+assert not (new_path / 'config/config').exists()
+record('UPDATE AND CONFIG', 'Higher version installed; customer .env and config directory retained')
 
 manifest['version'] = str(int(new_version.split('.')[0]) + 1) + '.0.0'
 manifest_file.write_text(json.dumps(manifest), encoding='utf-8')
