@@ -1,0 +1,19 @@
+{
+  "plugins": 85,
+  "skills": 181,
+  "reused": 79,
+  "packagedUpstream": 4,
+  "newAdapter": 1,
+  "upstreamReferences": 1,
+  "managedOfficial": 4,
+  "categories": {
+    "办公效率": 8,
+    "学习研究": 5,
+    "数据分析": 5,
+    "金融研究": 5,
+    "编程开发": 7,
+    "内容创作": 11,
+    "日常自动化": 3,
+    "其他": 41
+  }
+}

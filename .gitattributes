@@ -5,3 +5,8 @@ plugins/金融研究/**/requirements.lock.txt text eol=lf
 plugins/内容创作/**/requirements.lock.txt text eol=lf
 plugins/内容创作/**/scripts/vendor/** -text
 plugins/日常自动化/**/requirements.lock.txt text eol=lf
+"plugins/内容创作/Remotion 视频制作/**" -text -whitespace
+"plugins/内容创作/HyperFrames 视频动画/**" -text -whitespace
+"plugins/编程开发/Supabase 数据库与后端/**" -text -whitespace
+"plugins/编程开发/Vercel 开发与部署/**" -text -whitespace
+tools/** text eol=lf

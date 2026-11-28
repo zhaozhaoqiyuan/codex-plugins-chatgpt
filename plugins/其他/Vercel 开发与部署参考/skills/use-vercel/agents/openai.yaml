@@ -1,4 +1,0 @@
-interface:
-  display_name: "Vercel 开发与部署参考"
-  short_description: "使用已有 Vercel 与前端技能资料检查项目并准备部署，区分本地构建与真实发布结果。"
-  default_prompt: "使用 $extra-vercel:use-vercel 按我的实际要求完成任务，核对结果与限制。"

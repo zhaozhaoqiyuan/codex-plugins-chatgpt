@@ -1,73 +1,75 @@
-# Codex API 用户插件市场
+# Codex 原生账号插件市场
 
-面向 Windows 10/11 x64 的 Codex API 用户。插件通过 Codex 技能、本地 MCP 和开源文档处理库提供功能，不依赖 ChatGPT 账号连接器，也不修改模型、API 地址或密钥。
+面向使用 ChatGPT 账号登录的 Codex Desktop 用户，基于现有 API 仓库构建。仓库：`zhaozhaoqiyuan/codex-plugins-chatgpt`。支持 Windows 10/11 x64，安装器需要支持插件命令的 Codex CLI 0.171.0 或更新版本及 Git。
 
-## 客户一键安装
+## 客户安装
 
-1. 先安装并配置好 Codex Desktop（含支持插件命令的 CLI）或官方 Codex CLI 0.171.0 及以上。
-2. 在本仓库选择 **Code → Download ZIP**，解压到本地。
-3. 双击根目录 **install-all.cmd**。它会添加 GitHub 市场、批量安装全部已发布插件，并为当前 Windows 用户配置自动更新。
-4. 安装完成后重启 Codex 或开启新会话，使新插件的技能和 MCP 服务加载。
+下载本仓库 ZIP，解压后双击 `install-all.cmd`，自动添加 GitHub 市场、批量安装插件、注册登录时和每小时更新任务。完成后重启 Codex 或开启新会话。
 
-仅在 Codex 界面中“添加市场”会显示插件目录；批量安装及自动更新需要执行一次 install-all.cmd。首次准备环境需要访问 GitHub、python.org、pypi.org 和 files.pythonhosted.org。网络不可达时会记录错误，可恢复联网后重试。
+仅在界面中添加市场会显示目录，**不会自行执行本仓库的安装脚本**。客户需要运行一次批量安装入口，之后按计划更新。
 
-## 已发布分类
+PowerShell 一次安装命令：
 
-当前共 **85 个 Codex 插件、101 个技能、20 个本地 MCP 服务、107 个 MCP 工具**。学习研究额外附带一个无需密钥的 Crossref 文献查询脚本。各分类结合用户本机已有技能与 GitHub 开源项目，保留来源、许可证和原稿。
-
-| 分类 | 本批插件 | 状态 |
-| --- | --- | --- |
-| 办公效率 | 8 个插件，覆盖 Excel、Word、PPT、PDF、文档转换、数据理解和办公写作 | 已发布，见[完整清单](plugins/办公效率/README.md) |
-| 学习研究 | 5 个插件，覆盖外语、计划自测、知识整理、论文阅读与文献检索 | 已发布，见[完整清单](plugins/学习研究/README.md) |
-| 数据分析 | 5 个插件，覆盖透视整理、统计检验、图表、Excel 静态核查和业务分析 | 已发布，见[完整清单](plugins/数据分析/README.md) |
-| 金融研究 | 5 个插件，覆盖财报估值、投资研究、市场复盘、数据来源与本地金融计算 | 已发布，见[完整清单](plugins/金融研究/README.md) |
-| 编程开发 | 4 个插件，覆盖开发排错、审查重构、C/C# 维护和需求原型 | 已发布，见[完整清单](plugins/编程开发/README.md) |
-| 内容创作 | 8 个插件，覆盖文章、商务文案、图像提示词、离线演示及 OpenAI/fal/Replicate/ComfyUI 图片视频生成 | 已发布，见[完整清单](plugins/内容创作/README.md) |
-| 日常自动化 | 3 个插件，覆盖 GitHub 项目查询、本地文件整理和工作笔记复核 | 已发布，见[完整清单](plugins/日常自动化/README.md) |
-| 其他 | 47 个 API 技能适配包，含本机剩余技能、开源技术资料和 4 个原生文件技能适配版 | 已发布，见[完整清单](plugins/其他/README.md) |
-
-全部插件、技能、工具与原稿计数见[插件清单](插件清单.md)。
-
-最终 GitHub 下载、技能加载、配置保留与更新测试见[验收记录](验收记录.md)。
-
-## 更新行为
-
-GitHub main 分支是版本源。安装器为当前用户建立登录时和每小时运行的 Windows 计划任务；联网后刷新市场，比较每个插件的 major.minor.patch 版本，仅安装更高版本，并自动安装本市场后续新增的插件。
-
-- 安装候选版本之前准备依赖并执行健康检查，失败时跳过该插件，其他插件继续处理。
-- 版本未提高时不会覆盖客户代码；日志会提示同版本内容改变。发布者必须提升 .codex-plugin/plugin.json 中的 version。
-- 用户主动禁用的已安装插件，在后台更新中保持禁用。
-- 下载、依赖或候选检查失败会保留已有插件并以非零退出码结束；下次检查重试。
-- Codex 原生缓存安装按插件进行替换，不承诺整批插件同时切换。正在运行的 MCP 进程在重启/新会话后加载新代码。离线时继续使用已有版本，不承诺离线也保持最新版。
-
-## 客户配置与日志
-
-插件设置：%LOCALAPPDATA%\CodexApiPlugins\config\<插件名>.json
-
-示例：
-
-```json
-{"allowedRoot": "C:\\Users\\你的用户名\\Documents"}
+```powershell
+$ErrorActionPreference = 'Stop'
+$setupDir = Join-Path $env:TEMP ('CodexChatGptSetup-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $setupDir | Out-Null
+$baseUrl = 'https://raw.githubusercontent.com/zhaozhaoqiyuan/codex-plugins-chatgpt/main/tools'
+foreach ($file in @('install.ps1', 'sync.ps1')) {
+    Invoke-WebRequest -UseBasicParsing -Uri "$baseUrl/$file" -OutFile (Join-Path $setupDir $file) -TimeoutSec 60
+}
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $setupDir 'install.ps1')
+if ($LASTEXITCODE -ne 0) { throw '安装失败，请查看上方错误及安装日志。' }
 ```
 
-allowedRoot 为 null 时使用当前用户可访问的本地文件；配置目录与插件代码分离，更新不会覆盖它。配置仅限制插件的文件操作，不限制整个 Codex。
+## 分类与清单
 
-更新器设置、状态与日志：%LOCALAPPDATA%\CodexApiMarket\
-插件依赖、运行环境与启动日志：%LOCALAPPDATA%\CodexApiPlugins\
+市场共 **85 项插件、181 个技能入口**：79 项复用，4 项完整上游包，1 项 Context7 适配，1 项 Figma 官方源引用。技能数包含 Figma 下载后的 12 项，不包含官方托管运行时。
 
-日志包含时间、版本、代码哈希、步骤、退出码和错误路径。更新器不读取或输出 API 密钥。旧式插件目录内的 config/、.env、settings.local.json、config.local.json、.mcp.local.json 会在更新前备份并恢复；建议把自定义设置迁移到上述独立配置目录。
+| 分类 | 市场插件数 | 主要内容 |
+| --- | --- | --- |
+| 办公效率 | 8 | Excel、Word、PPT、PDF；另外检测官方 Spreadsheets、Presentations |
+| 学习研究 | 5 | 翻译、学习计划、知识、论文和文献 |
+| 数据分析 | 5 | 表格整理、统计、图表、业务数据 |
+| 金融研究 | 5 | 研究资料与本地财务计算 |
+| 编程开发 | 7 | 原开发工具加 Context7、完整 Supabase 和 Vercel |
+| 内容创作 | 11 | 原创作工具加完整 Remotion、HyperFrames、Figma |
+| 日常自动化 | 3 | GitHub、本地文件、笔记；另外检测官方 Browser、Computer Use |
+| 其他 | 41 | 其他通用技能；六个旧参考适配包已由完整包或官方运行时替代 |
 
-高级安装、检查更新与停用更新的命令见 [工具说明](tools/README.md)。
+详见 [插件清单](插件清单.md) 和 `native-plugins.json`。中文目录保持分类，插件内部 ID 稳定。
 
-## 能力范围与验证
+## 本次原生插件
 
-新增媒体插件可在缺少服务密钥、GPU 或 ComfyUI 时正常加载；实际生成分别需要独立图片/视频服务权限或本地引擎、模型与硬件。OpenAI、fal、Replicate 使用各自凭证，独立于 Codex 模型登录；云调用可能收费。ComfyUI 已实际生成并解码验证图片和短视频，云端部分验证了真实 MCP 和隔离 HTTP 契约，未调用客户付费模型。具体来源、配置和验证范围见[媒体生成验证](plugins/内容创作/媒体生成验证.md)。
+| 插件 | 来源与使用条件 |
+| --- | --- |
+| Context7 | 本市场维护的 Codex MCP 适配，连接 Upstash 官方服务；额度和授权由 Context7 决定 |
+| Supabase | OpenAI 公共插件库完整包，含 MCP、app 和两项技能；客户首次使用需要自己的 Supabase 授权 |
+| Vercel | OpenAI 公共插件库完整包，含 MCP、app 和开发技能；需要自己的 Vercel 授权 |
+| Remotion | 上游 Codex 技能包；项目还需要 Node、npm 依赖和渲染环境，渲染引擎的许可另计 |
+| HyperFrames | 上游 Codex 技能包；CLI 需要 Node 22+、FFmpeg；语音等服务可能需要独立授权 |
+| Figma | 官方 Git 子目录引用，固定提交；含设计、Motion、Slides 等 12 项技能。需要 Figma 授权与文件权限；Motion 另需账号开启 `metronome` 功能 |
+| Spreadsheets / Presentations | 由 `openai-primary-runtime` 提供；先检测，已有则跳过，客户端提供但未装时调用官方安装入口 |
+| Browser / Computer Use | 由 `openai-bundled` 提供；检测和使用客户端官方安装入口，不复制专有运行时 |
 
-本市场按 Windows x64、Python 3.12 和 Codex CLI 0.171.0 验证。Python 环境由启动器自动准备，依赖按 requirements.lock.txt 的版本及 SHA256 安装。首次联网准备成功后，文档处理在本地执行。办公写作由客户当前配置的模型完成，相关 API 调用遵循客户既有配置。
+Browser Use 指 Codex 原生 Browser，与 `browser-use/browser-use` 开源 Python 项目不同，没有冒名替代。
 
-Office 工具生成可编辑的基本文档和幻灯片；基础 Office 工具保存 Excel 公式但不计算；新增 Excel 工作台提供上游支持的公式计算、图表和透视表。PDF 不含 OCR，不支持加密文档。文档转 Markdown 提取内容，不复刻原始排版。具体限制见 plugins/办公效率/README.md。软件与网络条件会变化，不作“任何电脑永不报错”的承诺。
+ChatGPT 登录不自动授权第三方服务，也不会解锁套餐、平台支持、服务额度或功能标记。官方能力缺失时会在日志与 `native-status.json` 中标记 `unavailable`，需要客户端提供相应能力后重试。
 
-开源来源及修改记录保留在各插件中。MarkItDown 集成来自 dorlanpabon/markitdown-codex（MIT），其余封装和安装工具采用本仓库 MIT 许可证。
+## 去重、更新和配置
 
+相同 ID 已从 API 市场或已知官方市场安装时，安装器跳过重复安装，保留启用状态，仍由其原市场负责更新。旧 API“参考版”与完整连接器能力不同，不作为已安装完整插件的证据。
 
-“其他”分类提供技能适配入口和本机已下载原稿，不自动启用原生账号连接器、上游 MCP 或 hooks。CLI、SDK、GPU/设备与外部服务授权在实际使用时按需检查。原稿 ZIP 保存原始路径和逐文件哈希，内置 PowerShell 读取器避免深层 Windows 缓存路径导致的安装错误。
+GitHub main 是本市场版本源。提高插件 manifest 的 `version` 后，客户端自动安装更高版本；同版本不覆盖、低版本不回退、禁用项保持禁用。完整上游包先核对 SHA256；自有本地工具先执行健康检查。单项失败记录日志并继续其他项，下次重试。
+
+Figma 固定在 `openai/plugins` 提交 `981b02c0c44058b595f3b4180002c3ae3c806d40`。发布升级时同时更新市场 `source.sha`、上游 manifest 快照及 `native-plugins.json` 的提交与版本；客户端不直接跟随未审核的上游 main。官方托管运行时由 Codex 应用管理版本。
+
+更新器与日志保存在 `%LOCALAPPDATA%\CodexChatGptMarket`。通用工具继续使用 `%LOCALAPPDATA%\CodexApiPlugins` 的独立配置和依赖环境，以兼容已有客户并避免重复准备环境。
+
+更新备份和恢复缓存里的 `config/`、`.env`、`settings.local.json`、`config.local.json`、`.mcp.local.json`。其他自定义配置放在上述保留位置或插件缓存之外。OAuth 凭据保留在客户自己的 Codex 配置中，安装器不切换模型、API 地址、密钥或登录方式。
+
+## 验证和许可
+
+本次验证范围、网络下载结果和账号服务限制见 [原生版验收记录](原生版验收记录.md)。旧 `验收记录.md` 与分类的历史验证文档属于 API 基线，不代表原生账号端到端验收。
+
+安装脚本使用根目录 MIT 许可；第三方包保留各自许可。四个完整包的文件逐一与 GitHub 固定提交核对，记录在各插件 `upstream-source.json`。Figma 使用 Figma Developer Terms，通过官方 Git 源安装，没有重新发布其源码；官方专有浏览器和电脑接管运行时也没有复制上传。

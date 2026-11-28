@@ -1,0 +1,7 @@
+{
+  "source": "git-subdir",
+  "url": "https://github.com/openai/plugins.git",
+  "path": "plugins/figma",
+  "ref": "main",
+  "sha": "981b02c0c44058b595f3b4180002c3ae3c806d40"
+}

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Hyperframes 动画开发参考"
-  short_description: "使用已有 Hyperframes 与 GSAP 资料编写网页动画和视频代码，检查渲染所需环境。"
-  default_prompt: "使用 $extra-hyperframes:use-hyperframes 按我的实际要求完成任务，核对结果与限制。"

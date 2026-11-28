@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "42fbe7322096baffd25d0c7eb4451c969240cee8",
+  "packages": {
+    "remotion": {
+      "kind": "upstream-local",
+      "version": "1.0.7",
+      "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+      "duplicateMarkets": [
+        "openai-curated",
+        "openai-curated-remote",
+        "openai-api-curated"
+      ]
+    },
+    "hyperframes": {
+      "kind": "upstream-local",
+      "version": "0.1.2",
+      "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+      "duplicateMarkets": [
+        "openai-curated",
+        "openai-curated-remote",
+        "openai-api-curated"
+      ]
+    },
+    "supabase": {
+      "kind": "upstream-local",
+      "version": "1.0.0",
+      "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+      "duplicateMarkets": [
+        "openai-curated",
+        "openai-curated-remote",
+        "openai-api-curated"
+      ]
+    },
+    "vercel": {
+      "kind": "upstream-local",
+      "version": "0.21.4",
+      "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+      "duplicateMarkets": [
+        "openai-curated",
+        "openai-curated-remote",
+        "openai-api-curated"
+      ]
+    },
+    "context7": {
+      "kind": "remote-mcp",
+      "version": "1.0.0",
+      "duplicateMarkets": []
+    },
+    "figma": {
+      "kind": "upstream-git",
+      "version": "2.0.20",
+      "manifestPath": "plugins/内容创作/Figma 设计动效与幻灯片/upstream-manifest.json",
+      "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+      "duplicateMarkets": [
+        "openai-curated",
+        "openai-curated-remote",
+        "openai-api-curated"
+      ]
+    }
+  },
+  "managed": [
+    {
+      "name": "spreadsheets",
+      "marketplace": "openai-primary-runtime",
+      "displayName": "Spreadsheets 原生表格",
+      "category": "办公效率"
+    },
+    {
+      "name": "presentations",
+      "marketplace": "openai-primary-runtime",
+      "displayName": "Presentations 原生幻灯片",
+      "category": "办公效率"
+    },
+    {
+      "name": "browser",
+      "marketplace": "openai-bundled",
+      "displayName": "Browser Use 原生浏览器",
+      "category": "日常自动化"
+    },
+    {
+      "name": "computer-use",
+      "marketplace": "openai-bundled",
+      "displayName": "Computer Use 原生电脑接管",
+      "category": "日常自动化"
+    }
+  ],
+  "replacedApiPackages": [
+    {
+      "id": "extra-hyperframes",
+      "path": "./plugins/其他/Hyperframes 动画开发参考"
+    },
+    {
+      "id": "extra-remotion",
+      "path": "./plugins/其他/Remotion 视频开发参考"
+    },
+    {
+      "id": "extra-vercel",
+      "path": "./plugins/其他/Vercel 开发与部署参考"
+    },
+    {
+      "id": "extra-supabase",
+      "path": "./plugins/其他/Supabase 数据库开发参考"
+    },
+    {
+      "id": "extra-native-presentations",
+      "path": "./plugins/其他/原生 PPT 文件技能适配"
+    },
+    {
+      "id": "extra-native-spreadsheets",
+      "path": "./plugins/其他/原生表格文件技能适配"
+    }
+  ]
+}

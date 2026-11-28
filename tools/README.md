@@ -1,56 +1,23 @@
-# 批量安装与自动更新
+# 原生账号版安装与更新
 
-普通客户双击根目录 install-all.cmd 即可。安装器会在 %LOCALAPPDATA%\CodexApiMarket 保存独立的更新器；删除下载的仓库文件夹不影响计划任务。
-
-## 命令行
-
-安装并开启每小时更新：
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\install.ps1
-```
-
-仅安装，不建立计划任务：
+安装入口：根目录 `install-all.cmd`。仅安装、不注册计划任务：
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\install.ps1 -NoSchedule
 ```
 
-手动立即更新：
+立即更新或检查：
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\CodexApiMarket\sync.ps1" -Mode Update
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\CodexChatGptMarket\sync.ps1" -Mode Update
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\CodexChatGptMarket\sync.ps1" -Mode Check
+Get-ScheduledTask -TaskName 'Codex ChatGPT Plugins *'
 ```
 
-只检查版本，不安装（仍需联网刷新市场目录）：
+更新器、`logs/`、`state.json`、`native-status.json` 位于 `%LOCALAPPDATA%\CodexChatGptMarket`。通用插件的环境和配置沿用 `%LOCALAPPDATA%\CodexApiPlugins`。API 版更新任务与本任务独立。
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\CodexApiMarket\sync.ps1" -Mode Check
-```
+已有 API/官方市场的同 ID 插件跳过，由原市场继续更新；禁用项保持禁用。官方能力缺失标记 `unavailable`，不代表全部项目已可用。OAuth 与服务额度由客户首次授权。
 
-查看或停用更新任务：
+发布升级提高 manifest 版本。四个完整上游包更新时同步核对 `upstream-source.json`；Figma 同步更新 Git SHA、manifest 快照和 `native-plugins.json`。更新器本体保存在本地，功能升级需要重新运行安装入口；计划任务只更新市场和插件，不直接执行网络中的新版更新器。
 
-```powershell
-Get-ScheduledTask -TaskName 'Codex API Plugins *'
-Get-ScheduledTask -TaskName 'Codex API Plugins *' | Disable-ScheduledTask
-```
-
-停用任务只影响更新检查，保留插件和客户配置。重新运行安装入口可重新启用更新。
-
-## 发布新版本
-
-修改对应分类插件目录中的代码，提升 .codex-plugin/plugin.json 的 version（例如 1.0.0 → 1.0.1），验证后提交到 GitHub main。现有插件更新不需要修改市场清单；新增插件需要同步添加 .agents/plugins/marketplace.json 条目。
-
-每个插件必须自包含 skills/、manifest 和 scripts/run.ps1 --check；使用 Python MCP 服务的插件还必须提供 requirements.lock.txt，纯技能插件不需要虚设 Python 依赖。--check 必须在必要资源缺失或不可运行时非零退出；通过检查不代表全部业务功能已经验证，发布前还需验证实际功能和 Codex 技能发现。
-
-requirements.lock.txt 中记录用于 Windows x64 / CPython 3.12 的完整依赖版本和安装包 SHA256。更新依赖必须重新生成锁文件并验证，不能仅改掉哈希来绕过失败。
-
-更新器本体固定在客户本地。需要升级更新器功能时，重新分发并执行 install-all.cmd；例行自动更新只管理市场目录和插件本体，不从网络执行任意新的安装器。
-
-## 故障定位
-
-先检查 %LOCALAPPDATA%\CodexApiMarket\logs 的本次日志，再检查 %LOCALAPPDATA%\CodexApiPlugins\logs\<插件名> 下的依赖安装/启动日志。网络失败不删除已有插件。首次安装失败时重新运行可从已完成项目继续。
-
-若其他软件占用插件文件导致 Codex 缓存替换失败，关闭相应 Codex 会话后重试。任务状态异常时可手动执行上述更新命令查看错误。
-
-开发测试可指定 -Source 本地目录、-ClientRoot、-CodexHome，并设置进程级 CODEX_API_PLUGIN_CACHE，将测试隔离到临时目录。它们不改变当前用户的系统环境变量。
+测试可设置进程级 `CODEX_API_PLUGIN_CACHE`，运行 `tests/native_market.py <仓库> <输出目录>`。可用 `--figma-source <已核对的公共 Figma 包>` 创建本地 Git 镜像测试子目录安装；这不验证 GitHub 传输。测试使用隔离 Codex home 和假密钥，不动当前真实登录配置。

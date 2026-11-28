@@ -3,13 +3,13 @@ $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 [Console]::InputEncoding=[Text.UTF8Encoding]::new($false)
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $OutputEncoding=[Text.UTF8Encoding]::new($false)
-if(-not $ClientRoot){$ClientRoot=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'CodexApiMarket'}
+if(-not $ClientRoot){$ClientRoot=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'CodexChatGptMarket'}
 [IO.Directory]::CreateDirectory($ClientRoot)|Out-Null
 $logDir=Join-Path $ClientRoot 'logs';[IO.Directory]::CreateDirectory($logDir)|Out-Null
 $runId=(Get-Date -Format 'yyyyMMdd-HHmmss')+'-'+[Guid]::NewGuid().ToString('N').Substring(0,8)
 $script:Log=Join-Path $logDir ($runId+'.log')
 $settingsFile=Join-Path $ClientRoot 'settings.json';$stateFile=Join-Path $ClientRoot 'state.json'
-$marketName='codex-plugins-api'
+$marketName='codex-plugins-chatgpt'
 function Get-FileSha256([string]$Path){
  $stream=[IO.File]::OpenRead($Path);$algorithm=[Security.Cryptography.SHA256]::Create()
  try{return ([BitConverter]::ToString($algorithm.ComputeHash($stream))).Replace('-','').ToLowerInvariant()}finally{$stream.Dispose();$algorithm.Dispose()}
@@ -70,13 +70,13 @@ function Get-CodeHash([string]$Root){
  try{return ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($lines -join [Environment]::NewLine))))).Replace('-','').ToLowerInvariant()}finally{$sha.Dispose()}
 }
 function Register-UpdateTask {
- $taskName='Codex API Plugins '+$script:HomeId;$taskScript=Join-Path $ClientRoot 'sync.ps1'
+ $taskName='Codex ChatGPT Plugins '+$script:HomeId;$taskScript=Join-Path $ClientRoot 'sync.ps1'
  $argument='-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File "'+$taskScript+'" -Mode Update -ClientRoot "'+$ClientRoot+'"'
  $action=New-ScheduledTaskAction -Execute (Join-Path $PSHOME 'powershell.exe') -Argument $argument
  $triggers=@((New-ScheduledTaskTrigger -AtLogOn -User ([Security.Principal.WindowsIdentity]::GetCurrent().Name)),(New-ScheduledTaskTrigger -Once -At (Get-Date).AddHours(1) -RepetitionInterval (New-TimeSpan -Hours 1)))
  $principal=New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
  $options=New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 30) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
- Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $triggers -Principal $principal -Settings $options -Description 'Update codex-plugins-api from GitHub; preserve user settings.' -Force|Out-Null
+ Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $triggers -Principal $principal -Settings $options -Description 'Update codex-plugins-chatgpt from GitHub; preserve user settings.' -Force|Out-Null
  Log ('Automatic updates registered: '+$taskName+'; logon and every hour.')
 }
 $mutex=$null;$held=$false
@@ -85,11 +85,11 @@ try {
  $settings=$null
  if(Test-Path -LiteralPath $settingsFile){$settings=Get-Content -LiteralPath $settingsFile -Raw -Encoding UTF8|ConvertFrom-Json}
  if($settings -and $Mode -ne 'Install'){$CodexHome=$settings.codexHome;if(-not $Source){$Source=$settings.source}}
- if(-not $Source){$Source='https://github.com/zhaozhaoqiyuan/codex-plugins-api.git'}
+ if(-not $Source){$Source='https://github.com/zhaozhaoqiyuan/codex-plugins-chatgpt.git'}
  Use-WindowsProxy
  $CodexHome=[IO.Path]::GetFullPath($CodexHome);$env:CODEX_HOME=$CodexHome;[IO.Directory]::CreateDirectory($CodexHome)|Out-Null
  $sha=[Security.Cryptography.SHA256]::Create();$script:HomeId=([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($CodexHome.ToLowerInvariant())))).Replace('-','').Substring(0,16);$sha.Dispose()
- $mutex=New-Object Threading.Mutex($false,('Local\CodexApiMarket-'+$script:HomeId))
+ $mutex=New-Object Threading.Mutex($false,('Local\CodexChatGptMarket-'+$script:HomeId))
  try{$held=$mutex.WaitOne(0)} catch [Threading.AbandonedMutexException]{$held=$true}
  if(-not $held){Log 'Another synchronization is running; skipped.';exit 0}
  $script:Codex=Find-Codex;Log ('Starting '+$Mode+'; source='+$Source+'; Codex home='+$CodexHome)
@@ -105,24 +105,44 @@ try {
  }
  $catalog=Get-Content -LiteralPath (Join-Path $marketRoot '.agents\plugins\marketplace.json') -Raw -Encoding UTF8|ConvertFrom-Json
  if($catalog.name -ne $marketName -or @($catalog.plugins).Count -eq 0){throw 'Invalid or empty marketplace catalog.'}
- $listing=Invoke-Codex @('plugin','list','--marketplace',$marketName,'--available','--json')
+ $listing=Invoke-Codex @('plugin','list','--json')
+ $native=Get-Content -LiteralPath (Join-Path $marketRoot 'native-plugins.json') -Raw -Encoding UTF8|ConvertFrom-Json
  $oldState=@{}
  if(Test-Path -LiteralPath $stateFile){$saved=Get-Content -LiteralPath $stateFile -Raw -Encoding UTF8|ConvertFrom-Json;foreach($entry in $saved.plugins.PSObject.Properties){$oldState[$entry.Name]=$entry.Value}}
  $newState=@{};foreach($key in $oldState.Keys){$newState[$key]=$oldState[$key]}
- $failures=@();$seen=@{}
+ $failures=@();$seen=@{};$duplicates=@{};$managedState=@{}
  foreach($plugin in $catalog.plugins){
   $name=[string]$plugin.name
   try {
    if($name -notmatch '^[a-z][a-z0-9-]{0,63}$' -or $seen.ContainsKey($name)){throw 'Invalid or duplicate plugin name.'};$seen[$name]=$true
-   if($plugin.source.source -ne 'local'){throw 'Only self-contained local plugin sources supported.'}
-   $candidate=[IO.Path]::GetFullPath((Join-Path $marketRoot $plugin.source.path));$allowed=[IO.Path]::GetFullPath($marketRoot).TrimEnd('\')+'\'
-   if(-not $candidate.StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase)){throw 'Plugin path escapes marketplace root.'}
-   $manifest=Get-Content -LiteralPath (Join-Path $candidate '.codex-plugin\plugin.json') -Raw -Encoding UTF8|ConvertFrom-Json
+   $package=$null;$property=$native.packages.PSObject.Properties[$name];if($property){$package=$property.Value}
+   $otherMarkets=@('codex-plugins-api');if($package){$otherMarkets+=@($package.duplicateMarkets)}
+   $external=@($listing.installed|Where-Object{$_.name -eq $name -and $_.marketplaceName -in $otherMarkets})
+   $own=@($listing.installed|Where-Object{$_.name -eq $name -and $_.marketplaceName -eq $marketName})
+   if($external.Count -gt 0 -and $own.Count -eq 0){
+    $duplicates[$name]=@{pluginId=$external[0].pluginId;enabled=$external[0].enabled;version=$external[0].version}
+    $newState.Remove($name)
+    Log ($name+' already installed from '+$external[0].marketplaceName+'; skipped; that marketplace retains update ownership; enabled='+$external[0].enabled)
+    continue
+   }
+   $allowed=[IO.Path]::GetFullPath($marketRoot).TrimEnd('\')+'\'
+   $candidate=$null
+   if($plugin.source.source -eq 'local'){
+    $candidate=[IO.Path]::GetFullPath((Join-Path $marketRoot $plugin.source.path))
+    $manifestPath=Join-Path $candidate '.codex-plugin\plugin.json'
+   }elseif($plugin.source.source -eq 'git-subdir' -and $package -and $package.kind -eq 'upstream-git'){
+    if($plugin.source.sha -ne $package.commit -or $plugin.source.sha -notmatch '^[a-f0-9]{40}$'){throw 'Git source must match the pinned commit.'}
+    $manifestPath=[IO.Path]::GetFullPath((Join-Path $marketRoot $package.manifestPath))
+   }else{throw 'Unsupported plugin source.'}
+   if(-not $manifestPath.StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase)){throw 'Manifest path escapes marketplace root.'}
+   if($candidate -and -not $candidate.StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase)){throw 'Plugin path escapes marketplace root.'}
+   $manifest=Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8|ConvertFrom-Json
    if($manifest.name -ne $name -or $manifest.version -notmatch '^\d+\.\d+\.\d+$'){throw 'Plugin requires matching name and stable major.minor.patch version.'}
-   $targetVersion=[version]$manifest.version;$installed=@($listing.installed|Where-Object{$_.name -eq $name});$hash=Get-CodeHash $candidate
+   $targetVersion=[version]$manifest.version;$installed=$own
+   if($candidate){$hash=Get-CodeHash $candidate}else{$hash=$package.commit+':'+(Get-FileSha256 $manifestPath)}
    if($installed.Count -gt 0){
     $existing=$installed[0]
-    if(-not $existing.enabled -and $Mode -ne 'Install'){Log ($name+' disabled by user; unchanged.');continue}
+    if(-not $existing.enabled){Log ($name+' disabled by user; unchanged.');continue}
     if([version]$existing.version -gt $targetVersion){Log ($name+' downgrade blocked.');continue}
     if([version]$existing.version -eq $targetVersion){
      if($oldState.ContainsKey($name) -and $oldState[$name].codeHash -ne $hash){Log ($name+' code changed without a version increase; publish a higher version.') 'WARN'}
@@ -133,13 +153,25 @@ try {
    }
    Log ($name+' target='+$manifest.version+' codeHash='+$hash)
    if($Mode -eq 'Check'){Log ($name+' update available.');continue}
-   $healthScript=Join-Path $candidate 'scripts\run.ps1';if(-not(Test-Path -LiteralPath $healthScript)){throw 'Missing dependency and health-check entry point.'}
-   Log ($name+' preparing dependencies and checking candidate before installation.')
-   $healthLog=Join-Path $logDir ($runId+'-'+$name+'-health.log')
-   $healthArgs=@('-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',$healthScript,'--check')
-   $old=$ErrorActionPreference;$ErrorActionPreference='Continue';$health=& powershell.exe @healthArgs 2> $healthLog;$code=$LASTEXITCODE;$ErrorActionPreference=$old
-   if($code -ne 0){throw ($name+' candidate check failed; existing plugin retained. See '+$healthLog)}
-   $healthResult=($health -join [Environment]::NewLine)|ConvertFrom-Json;if(-not $healthResult.ok){throw 'Candidate health check did not report success.'}
+   if($package -and $package.kind -eq 'upstream-local'){
+    $provenance=Get-Content -LiteralPath (Join-Path $candidate 'upstream-source.json') -Raw -Encoding UTF8|ConvertFrom-Json
+    foreach($file in $provenance.files){
+     $filePath=[IO.Path]::GetFullPath((Join-Path $candidate $file.path))
+     if(-not $filePath.StartsWith($candidate.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Upstream file path escapes plugin root.'}
+     if((Get-FileSha256 $filePath) -ne $file.sha256){throw ('Upstream checksum mismatch: '+$file.path)}
+    }
+    Log ($name+' upstream package checksums verified. Service authorization and project runtimes are checked on use.')
+   }elseif($package -and $package.kind -in @('upstream-git','remote-mcp')){
+    Log ($name+' pinned manifest validated. Remote service authorization is deferred until use.')
+   }else{
+    $healthScript=Join-Path $candidate 'scripts\run.ps1';if(-not(Test-Path -LiteralPath $healthScript)){throw 'Missing dependency and health-check entry point.'}
+    Log ($name+' preparing dependencies and checking candidate before installation.')
+    $healthLog=Join-Path $logDir ($runId+'-'+$name+'-health.log')
+    $healthArgs=@('-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',$healthScript,'--check')
+    $old=$ErrorActionPreference;$ErrorActionPreference='Continue';$health=& powershell.exe @healthArgs 2> $healthLog;$code=$LASTEXITCODE;$ErrorActionPreference=$old
+    if($code -ne 0){throw ($name+' candidate check failed; existing plugin retained. See '+$healthLog)}
+    $healthResult=($health -join [Environment]::NewLine)|ConvertFrom-Json;if(-not $healthResult.ok){throw 'Candidate health check did not report success.'}
+   }
    $legacyBackup=Join-Path $ClientRoot ('preserved-config\'+$name+'\'+$runId)
    if($oldState.ContainsKey($name) -and $oldState[$name].installedPath){
     foreach($relative in @('config','.env','settings.local.json','config.local.json','.mcp.local.json')){
@@ -160,6 +192,20 @@ try {
    Log ($name+' installed successfully: '+$result.version)
   }catch{$failures += $name;Log ($name+': '+$_.Exception.Message) 'ERROR'}
  }
+ foreach($official in $native.managed){
+  $id=$official.name+'@'+$official.marketplace
+  try{
+   $existing=@($listing.installed|Where-Object{$_.pluginId -eq $id})
+   if($existing.Count){$managedState[$id]=@{status='already-installed';enabled=$existing[0].enabled};Log ($id+' managed by Codex; already installed; enabled='+$existing[0].enabled);continue}
+   $available=Invoke-Codex @('plugin','list','--marketplace',$official.marketplace,'--available','--json')
+   $entry=@($available.available|Where-Object{$_.name -eq $official.name})
+   if(-not $entry.Count){$managedState[$id]=@{status='unavailable'};Log ($id+' unavailable in this client; requires the official Codex Desktop runtime/account capabilities.') 'WARN';continue}
+   if($Mode -eq 'Check'){$managedState[$id]=@{status='available'};Log ($id+' available from the official client.');continue}
+   $null=Invoke-Codex @('plugin','add',$id,'--json')
+   $managedState[$id]=@{status='installed'};Log ($id+' installed from the official runtime.')
+  }catch{$managedState[$id]=@{status='error';message=$_.Exception.Message};$failures+=$id;Log ($id+': '+$_.Exception.Message) 'ERROR'}
+ }
+ if($Mode -ne 'Check'){Save-Json @{managed=$managedState;duplicates=$duplicates;checkedAt=(Get-Date -Format o)} (Join-Path $ClientRoot 'native-status.json')}
  if($Mode -ne 'Check'){Save-Json @{source=$Source;codexHome=$CodexHome;schemaVersion=1} $settingsFile;Save-Json @{schemaVersion=1;plugins=$newState;checkedAt=(Get-Date -Format o)} $stateFile}
  if($Mode -eq 'Install' -and -not $NoSchedule){if(-not(Test-Path -LiteralPath (Join-Path $ClientRoot 'sync.ps1'))){throw 'Persistent updater missing; run tools/install.ps1.'};Register-UpdateTask}
  if($failures.Count){throw ('Failed plugins: '+($failures -join ', ')+'. Successful plugins remain installed; retry to resume.')}

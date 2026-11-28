@@ -1,4 +1,0 @@
-interface:
-  display_name: "Supabase 数据库开发参考"
-  short_description: "参考已有 Supabase 资料编写数据库与认证代码，核对迁移、权限和实际服务配置。"
-  default_prompt: "使用 $extra-supabase:use-supabase 按我的实际要求完成任务，核对结果与限制。"

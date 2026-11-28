@@ -1,0 +1,17 @@
+{
+  "name": "context7",
+  "version": "1.0.0",
+  "description": "Retrieve current, version-specific library documentation with Context7 MCP.",
+  "author": {
+    "name": "codex-plugins-chatgpt maintainers"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/zhaozhaoqiyuan/codex-plugins-chatgpt",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Context7 开发文档查询",
+    "shortDescription": "查询框架和库的当前版本文档",
+    "category": "Developer Tools"
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "name": "codex-plugins-api",
+  "name": "codex-plugins-chatgpt",
   "interface": {
-    "displayName": "API 用户精选插件市场"
+    "displayName": "Codex 原生账号插件市场"
   },
   "plugins": [
     {
@@ -725,18 +725,6 @@
       "category": "Productivity"
     },
     {
-      "name": "extra-hyperframes",
-      "source": {
-        "source": "local",
-        "path": "./plugins/其他/Hyperframes 动画开发参考"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Productivity"
-    },
-    {
       "name": "extra-mixpanel-headless",
       "source": {
         "source": "local",
@@ -789,18 +777,6 @@
       "source": {
         "source": "local",
         "path": "./plugins/其他/Qodo 测试与审查指南"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "extra-remotion",
-      "source": {
-        "source": "local",
-        "path": "./plugins/其他/Remotion 视频开发参考"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -881,30 +857,6 @@
       "category": "Productivity"
     },
     {
-      "name": "extra-vercel",
-      "source": {
-        "source": "local",
-        "path": "./plugins/其他/Vercel 开发与部署参考"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "extra-supabase",
-      "source": {
-        "source": "local",
-        "path": "./plugins/其他/Supabase 数据库开发参考"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Productivity"
-    },
-    {
       "name": "extra-posthog",
       "source": {
         "source": "local",
@@ -933,30 +885,6 @@
       "source": {
         "source": "local",
         "path": "./plugins/其他/原生 PDF 文件技能适配"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "extra-native-presentations",
-      "source": {
-        "source": "local",
-        "path": "./plugins/其他/原生 PPT 文件技能适配"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "extra-native-spreadsheets",
-      "source": {
-        "source": "local",
-        "path": "./plugins/其他/原生表格文件技能适配"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -1023,6 +951,86 @@
         "authentication": "ON_USE"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "remotion",
+      "source": {
+        "source": "local",
+        "path": "./plugins/内容创作/Remotion 视频制作"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Creativity"
+    },
+    {
+      "name": "hyperframes",
+      "source": {
+        "source": "local",
+        "path": "./plugins/内容创作/HyperFrames 视频动画"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Creativity"
+    },
+    {
+      "name": "supabase",
+      "source": {
+        "source": "local",
+        "path": "./plugins/编程开发/Supabase 数据库与后端"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "vercel",
+      "source": {
+        "source": "local",
+        "path": "./plugins/编程开发/Vercel 开发与部署"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "context7",
+      "source": {
+        "source": "local",
+        "path": "./plugins/编程开发/Context7 开发文档查询"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "figma",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/openai/plugins.git",
+        "path": "plugins/figma",
+        "ref": "main",
+        "sha": "981b02c0c44058b595f3b4180002c3ae3c806d40"
+      },
+      "version": "2.0.20",
+      "description": "Figma workflows for design implementation, Code Connect templates, and design system rule generation.",
+      "interface": {
+        "displayName": "Figma 设计、动效与 Slides"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Creativity"
     }
   ]
 }

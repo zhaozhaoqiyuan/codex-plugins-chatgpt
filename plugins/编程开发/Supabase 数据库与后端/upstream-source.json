@@ -1,0 +1,249 @@
+{
+  "repository": "https://github.com/openai/plugins",
+  "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+  "path": "plugins/supabase",
+  "license": "MIT",
+  "files": [
+    {
+      "path": ".app.json",
+      "gitBlob": "c2531eb579d8b7b36b8e35a5ba6c5f31387f6151",
+      "sha256": "e2dbd66c137fe151f1d9a03a937136763a87f1d53917af8edab1d67b32b76082"
+    },
+    {
+      "path": ".codex-plugin/plugin.json",
+      "gitBlob": "bbae985515720a2cc55a8a53bee630233c9058fe",
+      "sha256": "05f32853e053507352335bb61de3c3522c5e99d3c50b6f3680aa529153816b9a"
+    },
+    {
+      "path": ".mcp.json",
+      "gitBlob": "16b8572d7ffeeb4e4f015843fff32fd4fcf1274b",
+      "sha256": "fa5fdfdb5f9c984a0844e0bd7f743c43122b406a2cdadb9efc1705c2dc5b33d3"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "gitBlob": "f4a5ba43bf625827426baee9aea43e4a8a7b2e95",
+      "sha256": "4e9f967ac3d63b68b404bc3b5979372cd130055c5011f687e26347aa46b20892"
+    },
+    {
+      "path": "LICENSE",
+      "gitBlob": "b053c22c8bb95dd318ab1e175304ce725b489919",
+      "sha256": "e6e972dba808fb9d80863fe90ca222a47710cb850f6e6e2af95cdc0d022f79bd"
+    },
+    {
+      "path": "README.md",
+      "gitBlob": "a723492a7a748ed0f40193cbe9c84b5fef6340f6",
+      "sha256": "ff4b9013468f0fe3d9d86ff5370f3f4f2aeed8647cc8655f1edfe95ad0751fd4"
+    },
+    {
+      "path": "assets/logo.png",
+      "gitBlob": "1dfa720ca49ab85428ccba0936a74f440f0dd2f3",
+      "sha256": "3fba9515ad8fc71691380d71f2f414285176a077c09eb2e55e170fe5c1c720a7"
+    },
+    {
+      "path": "assets/logo.svg",
+      "gitBlob": "ad802ac16ae9ef8d08a34767b41bb3b4eccdd952",
+      "sha256": "eb9ffcd100ad26228a578100ba7cbfc5b383e4995338d122abdc6a3b4d210ed3"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/CHANGELOG.md",
+      "gitBlob": "94aee4878183c77a9152c94f1e2a5fd573b91f91",
+      "sha256": "65941325c555ce0f48687f25c665fc5bca9e7b37ceb70c0aaab2a3e8b3e7622b"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/SKILL.md",
+      "gitBlob": "d9ef1949f807d0b41ca85d9a0837ad78bf1c58de",
+      "sha256": "ccd6e4596bd51cf344fe76c464867c541ccc16b6d90ae7a9db449fb17588613b"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/_contributing.md",
+      "gitBlob": "1c055aff9ad2bf12cfe7edc0002f2f77fe6980d2",
+      "sha256": "191e039e7d94764e6073410b513b559f9a594e0fdf0252a30c2a2986df2ab3bc"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/_sections.md",
+      "gitBlob": "8ba57c23e8119e411fcc8a230cda08e695792cac",
+      "sha256": "c9e992612b422c7122de0b7542ebc2450db283edaab08cfe86c6d657fcccccd5"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/_template.md",
+      "gitBlob": "91ace90e10a4d8ef354a82bb1994842e6979ebed",
+      "sha256": "6299954250f212caabe339d752c3e5313a8e07d1a182a4e4b425baee91df1bd2"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/advanced-full-text-search.md",
+      "gitBlob": "582cbeaada9378a280ad61f57e06c10d258e3c43",
+      "sha256": "40c2606bbb4c4dce31308f201b24cc7f58c7df05b1d9c6856fe2b888d3b7cf28"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/advanced-jsonb-indexing.md",
+      "gitBlob": "e3d261ea117fd7b1ad9c4f0d45308407b898ed5a",
+      "sha256": "24cacf6a8bc35901dd566d24502ce8e57f810a5c196b897e61d52726e521d106"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/conn-idle-timeout.md",
+      "gitBlob": "40b9cc50dd12cf347ed189fac965673b533f3f99",
+      "sha256": "630588902c00fcec59a5988cc5d042f76dcf2c923a535abfd8c47dca205eaed5"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/conn-limits.md",
+      "gitBlob": "cb3e400c0234e7e9196c1650423faad66375b70b",
+      "sha256": "11b2a67a7c7679cbbc5d807bbb17e69c98484a581d0c8b929c03408f412b81b2"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/conn-pooling.md",
+      "gitBlob": "e2ebd581d3c85bff0a077e8d9a2cb562d2513d03",
+      "sha256": "88cf086bf98ba865d2e9d0579974e1366b14157619d6a93e7da77be91084e4a5"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/conn-prepared-statements.md",
+      "gitBlob": "555547d834e35b5059152dfb2288eca5e9838ea0",
+      "sha256": "174e9332fe3dda5c99b2b00159fb1915ae36c00bab3a7882c14e73e4344e946e"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/data-batch-inserts.md",
+      "gitBlob": "997947cb17bfed67f29eaa8da2a58de2306cc2c1",
+      "sha256": "531933b82d6a622d0fae29e0ea80be6fe5d78655adf2804c271ea84a1930de37"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/data-n-plus-one.md",
+      "gitBlob": "2109186ff88b3ba1cc32789f81e2a00d345c6e3f",
+      "sha256": "21a44905e5b16a42741892ec34bb1bfef124d049b140a76934a9acd0f46f5fc2"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/data-pagination.md",
+      "gitBlob": "633d839323612e212a833dd96828cb31fdfb39f8",
+      "sha256": "73c9fa10a3d439bedea0e11b640bd25bf30dd50f0d9006cf85baf7c3151543fa"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/data-upsert.md",
+      "gitBlob": "bc95e2305d955679446c70854cb2b56b183aa56d",
+      "sha256": "2612af83b20a2701dde30ef1f8d7efd26b7e9eef84717226b8f038a2d2150ff7"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/lock-advisory.md",
+      "gitBlob": "572eaf0dcf518ac925c4cde41beb60b62852b79c",
+      "sha256": "c88d259dbf81c3771438f59a165f7eab8acd09999dd370bdf807521c73f35aab"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/lock-deadlock-prevention.md",
+      "gitBlob": "974da5edec32f79de0fcdc771d4ef759dc3e049d",
+      "sha256": "09aee46f51d7178c8e55fe056cd5a94a64ba2c122fe418e6900cd99f297b2347"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/lock-short-transactions.md",
+      "gitBlob": "e6b8ef2633248a4aa4394628e48d8cb693e7e6ab",
+      "sha256": "5aa7f61095916986d39644b446cdbcd2bacca7ef698a3bb50b3f82dd60207602"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/lock-skip-locked.md",
+      "gitBlob": "77bdbb97045010ce2fdbd90733e8f764be82881a",
+      "sha256": "6c45077f430f29cd9cd8f448c94d578e827e7bd023fcdaf717a756acb116fa4b"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/monitor-explain-analyze.md",
+      "gitBlob": "542978c3bafc510fa8d7a8864cff994ad40be4d7",
+      "sha256": "4cb67ffbf8e57f2e5b380b0beb4242528b513723ce314a2c2ffcf083bd4203d7"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/monitor-pg-stat-statements.md",
+      "gitBlob": "d7e82f1aacd105d53789eb6188d11e8ea39e7310",
+      "sha256": "89dca99d4e894fcbdcac136be7ad9fbc03d1342904f065c1b198dc9cf495f098"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/monitor-vacuum-analyze.md",
+      "gitBlob": "e0e8ea0b7db8c1513a0d1605be477192bc21d91d",
+      "sha256": "2892272011710eb49b3f185ec12f15ce9ce4c365792c672f6e2a9c90da426a1a"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/query-composite-indexes.md",
+      "gitBlob": "fea64523fd5bb3696f943d486ccaf2aea75d27b8",
+      "sha256": "73e42424e671f0266e74fdb220db3196790f69fb43e2b19c7b9483eb4971b554"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/query-covering-indexes.md",
+      "gitBlob": "9d2a4947b94516dd975e1044d132bb007280f478",
+      "sha256": "daf2a7f0477fb7357b62b5fb5b185b1995a77a186347e45cb780e25e7a7589b6"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/query-index-types.md",
+      "gitBlob": "93b32590f4bfe377869274f45414ae6e43d168fa",
+      "sha256": "472a74f22c2df203bd0154999b3a5a0187cca2ab3d9a3978e305bb7c32f1a282"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/query-missing-indexes.md",
+      "gitBlob": "e6daace7dd368c75cdf87dc61be4afd6ff66cbbe",
+      "sha256": "91ad8b0ff4365704b4830a7f077c6f140f7140fd5d3ce5cd0b92b160cf9e25f1"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/query-partial-indexes.md",
+      "gitBlob": "3e61a3417b9cce3c8cee99b39b78b7ebf495dd1f",
+      "sha256": "6448982bc8558c6555284958edc331b29239c6a0130e6b4501dd6d4da607a6dd"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/schema-constraints.md",
+      "gitBlob": "1d2ef8f9a968cd6fa882c7299134c30ace06373c",
+      "sha256": "90e8efda3e9e81095e642911ad4aae2809d160f29414338fa997253238f510f8"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/schema-data-types.md",
+      "gitBlob": "f253a5819d05531371e04485ab84f552fbb32fbe",
+      "sha256": "e01b58c14c7f3f65d8ead580b9a4fcf70b83baaab0f9a5f83c569c9fd113e8c8"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/schema-foreign-key-indexes.md",
+      "gitBlob": "6c3d6ff622b8a9df358f6673f323292e682ce87c",
+      "sha256": "7587713d12a65a212365459b3d39e4717d8a79e4073b10bd62f1054d8192c0dd"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/schema-lowercase-identifiers.md",
+      "gitBlob": "f0072940b159ff64e0c2d4fbb499133cb8f49a66",
+      "sha256": "4bc80f70865f2390872591f326c8a6be6456a0aeb5a7e5a2475d7cd9d43059ab"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/schema-partitioning.md",
+      "gitBlob": "13137a03275fa45001c870a40b0069204d44e005",
+      "sha256": "541e13fbeaf4bb1485c9059d4c9417dbdb766cf16f4237cd63a04ada7ec45b90"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/schema-primary-keys.md",
+      "gitBlob": "fb0fbb166fac9ea38c127d807a263282acc2dc93",
+      "sha256": "3c8beabef82066f9a0838b926da0885117fd2d9a263aaf84cb5ca9e5f0d400e9"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/security-privileges.md",
+      "gitBlob": "448ec345fab6c5a0116c584d65638b86d758c558",
+      "sha256": "095909274a4fb43df785d7144cf674eeb40284d2d45628f14af4108737b93663"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/security-rls-basics.md",
+      "gitBlob": "c61e1a8503de113be0981759b82f5e37090f344c",
+      "sha256": "e04dd1a3a382aafdaaa73fe9f7976352acdde6e90c2a2470d281b94d4f44b096"
+    },
+    {
+      "path": "skills/supabase-postgres-best-practices/references/security-rls-performance.md",
+      "gitBlob": "c3c7c416d57d9a46a9993f4e0c20f772fb64483d",
+      "sha256": "2e1faeca7d5746e246b1c78f9492fe2a9cfa41c4d7fa1e23c402d58fa18ea014"
+    },
+    {
+      "path": "skills/supabase/CHANGELOG.md",
+      "gitBlob": "a62015d35898a95ad798c9782bf69e8655d1a500",
+      "sha256": "ec538d85fe4042e9cb1edcf85527a1042a55e4cdd73e01a8532ab4d6e88a8925"
+    },
+    {
+      "path": "skills/supabase/SKILL.md",
+      "gitBlob": "198c9855058fb6db3e865b3f8b766d2f0156a2f1",
+      "sha256": "1171386737b231610fa42485707272765c3516a9bbc0bd2c6c161a8cee3d7d33"
+    },
+    {
+      "path": "skills/supabase/assets/feedback-issue-template.md",
+      "gitBlob": "e81082532d36309e11f2721e8380636329221525",
+      "sha256": "ea211aa174c5a096fe76461f25143b8bc23f3bde3adc9e727cda38218cc8c282"
+    },
+    {
+      "path": "skills/supabase/references/skill-feedback.md",
+      "gitBlob": "9c047d5a1775c0cf4b35d3687753d84b77b1cf0a",
+      "sha256": "09ad94c0291735dfc04c92557c8734fa259ec39e1d56bf2bd5c6a6529d838717"
+    }
+  ],
+  "verified": "All packaged upstream bytes matched the immutable GitHub tree blob IDs."
+}
